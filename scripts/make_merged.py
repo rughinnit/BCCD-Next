@@ -57,7 +57,7 @@ for p in sorted(glob.glob("datasets/bcd/*/images/*")):
         c = {0: 2, 1: 0, 2: 1}.get(int(t[0]))
         if c is not None:
             out.append(f"{c} {' '.join(t[1:])}\n")
-    open(f"{ROOT}/labels/train/{base}.txt", "w").writelines(out)
+    open(f"{ROOT}/labels/train/bcd_{base}.txt", "w").writelines(out)
     added += 1
 
 for split in ["val", "test"]:
