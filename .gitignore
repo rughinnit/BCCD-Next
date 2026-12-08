@@ -36,3 +36,7 @@ datasets/roboflow/_zips/
 
 # 8,599-image corpus: polygon labels, cross-split leakage, ~231 MB. Local only.
 datasets/roboflow/quan-c2r6k__bccd-ccnkh__v1/
+
+# local reference PDFs and experiment working copy
+experiments/cst-yolo/
+report/Referensi/
