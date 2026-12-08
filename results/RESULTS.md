@@ -271,3 +271,34 @@ Reading it:
   consistent; do not mix the two protocols.
 
 Raw: `results/benchmark_common.json`.
+
+## Projects 25 and 26: adaptive fusion and density-aware YOLO
+
+Two project ideas from the lecturer's catalog were implemented and compared on the corrected
+merged set (1,071 train / 87 val / 72 test, three classes). All models are YOLOv8n, trained for
+100 epochs at 640 px, batch 16, AMP, seed 0, on a Colab T4.
+
+| Variant | mAP50 | mAP50-95 | P | R | RBC | WBC | Platelets |
+|---|---|---|---|---|---|---|---|
+| baseline | 0.9637 | 0.7024 | 0.8791 | 0.9527 | 0.7067 | 0.8443 | 0.5561 |
+| fixed fusion | 0.9518 | 0.6985 | 0.8885 | 0.9257 | 0.6976 | 0.8323 | 0.5655 |
+| **adaptive (Project 25)** | 0.9638 | 0.7062 | 0.9003 | 0.9331 | 0.7137 | 0.8494 | 0.5556 |
+| **density-aware (Project 26)** | **0.9647** | **0.7103** | 0.9001 | 0.9293 | **0.7147** | 0.8417 | **0.5745** |
+
+Findings:
+
+- The corrected dataset is the dominant change: the baseline reaches 0.7024 mAP50-95, far above
+  the 0.62 of the earlier 3-class runs that used only 205 labelled images.
+- Fixed equal-weight fusion is slightly worse than the baseline (-0.0039 mAP50-95). Fusion without
+  learned weights does not help.
+- Adaptive fusion (ASFF, learnable softmax weights) recovers and slightly exceeds the baseline
+  (+0.0038 mAP50-95, +0.021 precision). The gain is small.
+- Density-aware YOLO is the best variant: +0.0079 mAP50-95 over the baseline, +0.0041 over
+  adaptive, and the best platelet AP50-95 (0.5745 vs 0.5561). The density channel helps most on
+  the small, crowded class.
+- The differences are small and single-seed. Multiple seeds would be needed to claim a
+  statistically robust gain. The ranking (density > adaptive > baseline > fixed) is consistent
+  with the intended mechanism, but the margins are within typical run variance.
+
+Implementation: `experiments/projects/` (`modules.py`, `build.py`, `density.py`, `train_all.py`,
+`eval_all.py`, `run_projects.py`). Raw results: `results/projects/`.
