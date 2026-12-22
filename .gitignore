@@ -39,7 +39,11 @@ datasets/roboflow/quan-c2r6k__bccd-ccnkh__v1/
 
 # UAS local report deliverables, sources and report statistics (not in repo)
 report/
-archives/
 results/replication_940mx.json
 results/template_report_stats.json
 results/zerogpt_*.json
+
+# local training bundles and trained checkpoints moved from UAS deliverables
+training/
+models/projects/
+models/counting_ncnn/
