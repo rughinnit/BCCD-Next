@@ -36,3 +36,10 @@ datasets/roboflow/_zips/
 
 # 8,599-image corpus: polygon labels, cross-split leakage, ~231 MB. Local only.
 datasets/roboflow/quan-c2r6k__bccd-ccnkh__v1/
+
+# UAS local report deliverables, sources and report statistics (not in repo)
+report/
+archives/
+results/replication_940mx.json
+results/template_report_stats.json
+results/zerogpt_*.json
